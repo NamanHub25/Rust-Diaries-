@@ -1,0 +1,67 @@
+---
+---
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="{{ site.description | escape }}">
+  <meta name="theme-color" content="#fff7e9">
+  <title>{{ site.title | escape }} — A developer's journal</title>
+  <link rel="icon" type="image/png" href="{{ '/assets/mascot.png' | relative_url }}">
+  <link rel="stylesheet" href="{{ '/assets/style.css' | relative_url }}">
+  <script defer src="{{ '/assets/main.js' | relative_url }}"></script>
+</head>
+<body id="top">
+  <a class="skip" href="#journal">Skip to journal</a>
+  <div class="shell">
+    <header class="topbar">
+      <a class="brand" href="#top"><span class="brand-icon" aria-hidden="true">&gt;_</span> rust<span class="brand-accent">diaries</span><span class="brand-ext">.rs</span></a>
+      <nav aria-label="Main navigation"><a href="#journal">01 / Journal</a><a href="#about">02 / About</a></nav>
+    </header>
+    <main>
+      <section class="hero" aria-labelledby="hero-title">
+        <div class="hero-copy">
+          <p class="eyebrow"><span class="dot"></span> THE PUBLIC LEARNING JOURNAL</p>
+          <h1 id="hero-title">Learning <em>Rust.</em><br>One compiler<br class="desktop-break"> error at a time<span class="period">.</span></h1>
+          <p class="intro">A little corner of the internet for systems programming, experiments, mistakes and the joy of figuring things out.</p>
+          <a class="primary" href="#journal">Explore the journal <span aria-hidden="true">↘</span></a>
+        </div>
+        <figure class="mascot-stage">
+          <span class="stage-label">FIG 01 / YOUR LEARNING COMPANION</span>
+          <span class="orbit orbit-one" aria-hidden="true"></span><span class="orbit orbit-two" aria-hidden="true"></span>
+          <img class="mascot" src="{{ '/assets/mascot.png' | relative_url }}" alt="The Rust Diaries crab wearing glasses and holding a notebook" width="1254" height="1254">
+          <figcaption><span aria-hidden="true">✳</span> Meet the journal keeper.</figcaption>
+        </figure>
+      </section>
+      <div class="status-strip"><span><span class="dot"></span> Learning in public</span><span>LANG / RUST</span><span>ENTRIES / {{ site.articles | size }}</span><span>STATUS / IN PROGRESS</span></div>
+      <section id="journal" aria-labelledby="journal-title">
+        <div class="section-head"><div><p class="eyebrow">01 / THE ARCHIVE</p><h2 id="journal-title">The learning logs<span class="period">.</span></h2><p class="section-sub">Notes from the other side of the compiler.</p></div><label class="search"><span>Search articles</span><input id="search" type="search" placeholder="ownership, cargo..." autocomplete="off"></label></div>
+        <p id="results" class="sr-only" aria-live="polite"></p>
+        {% assign entries = site.articles | sort: 'published' | reverse %}
+        {% for article in entries %}
+          {% assign anchor = article.relative_path | split: '/' | last | remove: '.md' | slugify %}
+          <article class="entry" id="{{ anchor }}" data-entry>
+            <details>
+              <summary>
+                <div class="entry-meta"><span class="log">LOG_{{ article.lesson | escape }}</span><time datetime="{{ article.published | date: '%Y-%m-%d' }}">{{ article.published | date: '%d %b %Y' }}</time></div>
+                <h3>{{ article.title | escape }}</h3>
+                <p class="description">{{ article.description | escape }}</p>
+                <div class="tags">{% for tag in article.tags %}<span>#{{ tag | escape }}</span>{% endfor %}</div>
+                <span class="indicator" aria-hidden="true"></span>
+              </summary>
+              <div class="article-body">
+                <div class="article-actions"><a href="#{{ anchor }}" data-permalink>Permalink ↗</a><button type="button" data-copy-link>Copy article link</button><span class="copy-status" aria-live="polite"></span></div>
+                {{ article.content | markdownify }}
+              </div>
+            </details>
+          </article>
+        {% endfor %}
+        <p id="empty" hidden>No matching entries. Try a different keyword.</p>
+      </section>
+      <section id="about" class="about" aria-labelledby="about-title"><div><p class="eyebrow">02 / THE PHILOSOPHY</p><h2 id="about-title">Learn. Break.<br>Understand. Repeat.</h2></div><div><p>This is my public notebook for learning Rust, understanding how things work under the hood, and documenting the mistakes that teach me something new.</p><p>No shortcuts. Just curiosity, code and consistent practice.</p></div></section>
+    </main>
+    <footer><span>RUST DIARIES / Made with Markdown &amp; curiosity.</span><a href="#top">Back to top ↑</a></footer>
+  </div>
+</body>
+</html>

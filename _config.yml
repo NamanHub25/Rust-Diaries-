@@ -1,0 +1,9 @@
+title: Rust Diaries
+description: Learning Rust, one compiler error at a time.
+markdown: kramdown
+highlighter: rouge
+collections:
+  articles:
+    output: false
+exclude:
+  - README.md
